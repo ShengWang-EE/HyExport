@@ -1,0 +1,28 @@
+\subsection{Domestic offshore wind integration and hydrogen export potential}
+
+Because offshore wind capacity targets in Ireland and the UK are much higher than their power demands, we analyse domestic energy-system absorption to determine green hydrogen export potential. A whole energy system optimisation approach simulates hourly operation across a year with uncertain offshore wind generation, using Ireland as the case study. The power and natural gas systems are interconnected through gas-fired power plants and on/offshore electrolysers, which are optimised simultaneously to expand flexibility for accommodating offshore wind fluctuations. The scenarios assume maximum hydrogen blending ratios of 0\%, 20\% and 100\% in 2030, 2040 and 2050, respectively; operating constraints and policy assumptions are detailed in Methods and Supplementary Information, Section 4.
+
+Figure \ref{fig unit commitment} compares unit commitment results and wind curtailment rates across seasons, model years, and cases with and without export options. Without exports, summer wind curtailment increases from 62.36\% in 2030 to 69.80\% in 2050 as offshore capacity expands (Fig. \ref{fig unit commitment}a--c), owing to high available wind generation and low demand. In winter, by contrast, curtailment decreases by 57.97\% over the same period: lower wind availability makes the higher hydrogen blending ratio the dominant flexibility source, allowing the gas system to absorb more wind.
+
+Even with pure hydrogen networks and full use of energy-system flexibility, limited domestic demand leaves considerable offshore wind curtailed. Adding export access substantially reduces curtailment across all model years and seasons (Fig. \ref{fig unit commitment}a--f versus g--l). In the 2050 summer case, curtailment falls to 10.46\%, while Ireland's average export potential reaches 27 GW, equivalent to 1.68 times total domestic energy demand (Fig. \ref{fig unit commitment}i). Offshore-wind uncertainty still requires reserves to be scheduled ahead of real-time operation. Reserve costs, reserve-capacity requirements, inertia constraints and must-run unit policies continue to limit the accommodation of marginal offshore wind. However, these operating constraints do not scale proportionally with offshore wind capacity. With export access, curtailment rates therefore decline as offshore capacity increases, reversing the no-export trend.
+
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.99\columnwidth]{figs/fig_unit_commitment_main.pdf}
+    \caption{\textbf{Power-system operation under different hydrogen-integration and export cases.}
+    Panels compare model years, seasons, hydrogen blending ratios and export conditions. The labels 2030, 2040 and 2050 denote model years; \textit{sum} and \textit{win} denote a typical summer day with high wind and low demand and a typical winter day with low wind and high demand, respectively. The labels 0\%, 20\% and 100\% denote the maximum hydrogen blending ratio in the gas system, and \textit{ex} denotes the export case.
+   }
+    \label{fig unit commitment}
+\end{figure}
+
+To extend Ireland's whole-year result to other countries, we estimate domestic offshore-wind absorption by scaling with electricity and gas demand. Figure \ref{fig wind decomposition} separates domestic power- and gas-system use, export availability and residual curtailment. In 2030, the UK has the largest export potential at 176 TWh, followed by the Netherlands, Denmark and Ireland at 64, 30 and 16 TWh, respectively. In 2040, the UK and the Netherlands remain the two largest potential exporters, although UK offshore capacity grows more slowly than its energy demand. Ireland's offshore capacity increases fourfold to 20 GW while demand grows more slowly, raising its export potential to 87 TWh and third place. In 2050, pure hydrogen networks increase domestic absorption, especially in gas-reliant countries: the Netherlands' export potential falls by 13.63\% despite higher offshore capacity. Germany and France have no remaining hydrogen available for export because of high domestic demand relative to offshore potential. By contrast, UK and Irish export potential grows by 34.77\% and 94.91\% from 2040, reaching 263 and 170 TWh, respectively. These available volumes establish the UK and Ireland as the two largest potential exporters before trade is optimised.
+
+% 能不能也估计一下其他国家电力系统的运行情况，包括切风什么的，然后都画在圆环里。因为是从负荷计算来的，所以不会显得等比例
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.99\columnwidth]{figs/fig_wind_decomposition.pdf}
+    \caption{\textbf{Annual offshore wind utilisation and export availability.}
+    \textbf{a--c}, Offshore wind utilisation in 2030, 2040 and 2050, respectively, decomposed into domestic power-system use, gas-system use, export availability and residual curtailment.}
+    \label{fig wind decomposition}
+\end{figure}
+

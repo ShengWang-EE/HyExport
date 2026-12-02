@@ -1,0 +1,178 @@
+{
+  "main": [
+    {
+      "key": "EMODnet",
+      "author": "European Commission"
+    },
+    {
+      "key": "TheNationalHydrogenStrategy",
+      "author": "The Federal Government"
+    },
+    {
+      "key": "FutureFrameworkfor",
+      "author": "Department of the Environment, Climate and Communications"
+    },
+    {
+      "key": "Offshorewindnetzero",
+      "author": "Department for Energy Security \\& Net Zero"
+    },
+    {
+      "key": "Comparisonoftheemissions",
+      "author": "International Energy Agency"
+    },
+    {
+      "key": "GlobalHydrogenReview2023",
+      "author": "International Energy Agency"
+    },
+    {
+      "key": "HydrogenImport",
+      "author": "Hydrogen UK"
+    },
+    {
+      "key": "BritainsHydrogenNetworkPlan",
+      "author": "Energy Network Association"
+    },
+    {
+      "key": "HydrogenAnalyticalAnnex",
+      "author": "Department for Energy Security and Net Zero"
+    },
+    {
+      "key": "EuropeanHydrogenBackbone",
+      "author": "European Hydrogen Backbone"
+    },
+    {
+      "key": "HyBlend",
+      "author": "U.S. Department of Energy"
+    },
+    {
+      "key": "HydrogenblendinginGB",
+      "author": "Department for Energy Security and Net Zero"
+    },
+    {
+      "key": "BritainsHydrogen",
+      "author": "Energy Network Association"
+    },
+    {
+      "key": "SEMPLEXOS",
+      "author": "Single-Electricity-Market Committee"
+    },
+    {
+      "key": "GasForecastStatement2022",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "GasconsumptionbyMarketSector",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "NetworkDevelopmentPlan",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "FutureFrameworkforOffshore",
+      "author": "Department of the Environment, Climate and Communications"
+    },
+    {
+      "key": "Offshorewindnet",
+      "author": "Department for Energy Security \\& Net Zero"
+    },
+    {
+      "key": "Offshorerenewableenergy",
+      "author": "European Commission"
+    },
+    {
+      "key": "Analysingfuturedemand",
+      "author": "European Hydrogen Backbone"
+    }
+  ],
+  "supplementary": [
+    {
+      "key": "ORESS1",
+      "author": "Department of the Environment, Climate and Communications of Ireland"
+    },
+    {
+      "key": "OREDP1",
+      "author": "Department of the Environment, Climate and Communications of Ireland"
+    },
+    {
+      "key": "IrelandMarineAtlas",
+      "author": "Marine Institute Ireland"
+    },
+    {
+      "key": "EMODnet",
+      "author": "European Commission"
+    },
+    {
+      "key": "NetworkDevelopmentPlan",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "SEMPLEXOS",
+      "author": "Single-Electricity-Market Committee"
+    },
+    {
+      "key": "GasconsumptionbyMarketSector",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "GasForecastStatement2022",
+      "author": "Gas Network Ireland"
+    },
+    {
+      "key": "NationalHydrogenStrategyGermany",
+      "author": "The Federal Goverment"
+    },
+    {
+      "key": "Analysingfuturedemand",
+      "author": "EUROPEAN HYDROGEN BACKBONE"
+    },
+    {
+      "key": "Offshorewindtogreen",
+      "author": "Scottish Government"
+    },
+    {
+      "key": "Offshorewindfarmstenderedtowards2030",
+      "author": "Danish Energy Agency"
+    },
+    {
+      "key": "EnergyIslandintheNorthSea",
+      "author": "Danish Energy Agency"
+    },
+    {
+      "key": "Francecommitsto40",
+      "author": "Wind Europe"
+    },
+    {
+      "key": "Morewindenergyatsea",
+      "author": "The Federal Goverment"
+    },
+    {
+      "key": "FutureFrameworkforOffshoreRenewableEnergy",
+      "author": "Department of the Environment, Climate and Communications"
+    },
+    {
+      "key": "Offshorewindenergy",
+      "author": "Ministerie van Economische Zaken en Klimaat"
+    },
+    {
+      "key": "Spainissuesplan",
+      "author": "Wind Europe"
+    },
+    {
+      "key": "FinlandDenmarkSweden",
+      "author": "Renewable Now"
+    },
+    {
+      "key": "Offshorewindnetzero",
+      "author": "Department for Energy Security \\& Net Zero"
+    },
+    {
+      "key": "GreenHydrogenState",
+      "author": "European Union"
+    },
+    {
+      "key": "Roadmap2040",
+      "author": "Swedish wind energy association"
+    }
+  ]
+}
