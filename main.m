@@ -150,6 +150,16 @@ checkpointDir = fullfile(projectRoot, 'results', 'checkpoints');
 fprintf('Stage 2/5: load stop1.mat and run unit commitment\n');
 load(fullfile(checkpointDir,'stop1.mat'))
 load(fullfile(checkpointDir,'mpcIreland.mat'))
+% Map the raw gas shares to the same hourly grid as gas demand (buildMpcIreland).
+if numel(mpc.gasDemandPowerProportion) ~= numel(mpc.gasDemandCurve)
+    gasTimes = readtable(projectFile('data','tables','Ireland gasconsumption 2023 merged.xlsx'), ...
+        'Sheet','merged','Range',sprintf('C1:C%d',numel(mpc.gasDemandPowerProportion)+1));
+    gasHours = round(hours(gasTimes.Date - gasTimes.Date(1))) + 1;
+    gasShare = nan(size(mpc.gasDemandCurve));
+    gasShare(gasHours) = mpc.gasDemandPowerProportion;
+    mpc.gasDemandPowerProportion = fillmissing(gasShare,'previous');
+    clear gasTimes gasHours gasShare
+end
 irelandPowerSystemOperation = readtable(projectFile('data','tables','System-Data-Qtr-Hourly-2023.xlsx'));
 %
 mpc0 = mpc;
@@ -175,12 +185,11 @@ mpc.gencost(gppIndex_gen,5:7) = 0; % cost of gpp = 0
 mpc.interconnectorBus = [65;302];
 
 % run simulations
-seasonSet = {'summer','winter','spring'}; yearSet = {'2030','2040','2050'};
+seasonSet = {'all'}; yearSet = {'2030','2040','2050'};
 hymaxSet = {0,0.2,1}; exportSet = {0,0.5,1};
 for iYear = 1:3
-    for iSeason = 1:3
+    for iSeason = 1:numel(seasonSet)
         options.year = yearSet{iYear}; options.season = seasonSet{iSeason}; options.hymax = hymaxSet{iYear};
-        % year = '2040'; season = 'summer'; options.hymax = 0.2;
         options.export = 0;
         fprintf('Running unit commitment: %s %s export=0\n',options.year,options.season);
         [solutionNoExport{iYear,iSeason}, solution_infoNoExport{iYear,iSeason},electricityGenerationNoExport{iYear,iSeason},windCurtailmentNoExport{iYear,iSeason},gasDemandNoExport{iYear,iSeason}, ...
@@ -203,7 +212,7 @@ nDay = size(windCurtailmentNoExport{1,1},1) / 24;
 [windPowerTotal,usedWindTotal,exportWindTotal,curtailedWindTotal,usedWindbyEtotal,usedWindbyGtotal, ...
     electricityDemandTotal,gasDemandTotal] = deal(zeros(3,1));
 for iYear = 1:3
-    for iSeason = 1:3
+    for iSeason = 1:numel(seasonSet)
         % wind curtail rate
         curtailmentRateNoExport{iYear,iSeason} = windCurtailmentNoExport{iYear,iSeason} ./ ...
             ( windCurtailmentNoExport{iYear,iSeason} + electricityGenerationNoExport{iYear,iSeason}(:,9) + electricityGenerationNoExport{iYear,iSeason}(:,10) );
@@ -223,21 +232,22 @@ for iYear = 1:3
         exportWind(iYear,iSeason) = sum(electricityGenerationExport{iYear,iSeason}(:,9) + electricityGenerationExport{iYear,iSeason}(:,10));
         curtailedWind(iYear,iSeason) = sum(windCurtailmentExport{iYear,iSeason});
         % total energy demand
-        electricityDemand(iYear,iSeason) = sum(electricityDemandExport{iYear,iSeason}); % MWh in 3 days
+        electricityDemand(iYear,iSeason) = sum(electricityDemandExport{iYear,iSeason}); % MWh over all 8,760 hours
         gasDemand(iYear,iSeason) = sum(gasDemandExport{iYear,iSeason});
         PgOffshore(iYear,iSeason) = PgOffshore(iYear,iSeason) + sum(electricityGenerationNoExport{iYear,iSeason}(:,10));
     end
 
-    windPowerTotal(iYear) = (windPower(iYear,1) + windPower(iYear,2) + windPower(iYear,3)) / 3 / 3 * 365;
-    usedWindTotal(iYear) = (usedWind(iYear,1) + usedWind(iYear,2) + usedWind(iYear,3)) / 3 / 3 * 365;
-    usedWindbyEtotal(iYear) = (usedWindbyE(iYear,1) + usedWindbyE(iYear,2) + usedWindbyE(iYear,3)) / 3 / 3 * 365;
-    usedWindbyGtotal(iYear) = (usedWindbyG(iYear,1) + usedWindbyG(iYear,2) + usedWindbyG(iYear,3)) / 3 / 3 * 365;
-    exportWindTotal(iYear) = (exportWind(iYear,1) + exportWind(iYear,2) + exportWind(iYear,3)) / 3 / 3 * 365;
-    curtailedWindTotal(iYear) = (curtailedWind(iYear,1) + curtailedWind(iYear,2) + curtailedWind(iYear,3)) / 3 / 3 * 365;
-    hydrogenProductionTotal(iYear) = (hydrogenProduction(iYear,1) + hydrogenProduction(iYear,2) + hydrogenProduction(iYear,3)) / 3 / 3 * 365;
-    electricityDemandTotal(iYear) = (electricityDemand(iYear,1) + electricityDemand(iYear,2) + electricityDemand(iYear,3)) / 3 / 3 * 365;
-    gasDemandTotal(iYear) = (gasDemand(iYear,1) + gasDemand(iYear,2) + gasDemand(iYear,3)) / 3 / 3 * 365;
-    PgOffshoreTotal(iYear) = (PgOffshore(iYear,1) + PgOffshore(iYear,2) + PgOffshore(iYear,3)) / 3 / 3 * 365;
+    % The single all-year scenario already contains annual totals.
+    windPowerTotal(iYear) = windPower(iYear,1);
+    usedWindTotal(iYear) = usedWind(iYear,1);
+    usedWindbyEtotal(iYear) = usedWindbyE(iYear,1);
+    usedWindbyGtotal(iYear) = usedWindbyG(iYear,1);
+    exportWindTotal(iYear) = exportWind(iYear,1);
+    curtailedWindTotal(iYear) = curtailedWind(iYear,1);
+    hydrogenProductionTotal(iYear) = hydrogenProduction(iYear,1);
+    electricityDemandTotal(iYear) = electricityDemand(iYear,1);
+    gasDemandTotal(iYear) = gasDemand(iYear,1);
+    PgOffshoreTotal(iYear) = PgOffshore(iYear,1);
 end
 windConsump = [usedWindbyEtotal,usedWindbyGtotal,exportWindTotal,curtailedWindTotal]/1e6;% TWh
 carbonReduction = hydrogenProductionTotal * 1e6 * 1 / 1e6; % ton
