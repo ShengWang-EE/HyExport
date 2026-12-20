@@ -185,6 +185,7 @@ mpc.gencost(gppIndex_gen,5:7) = 0; % cost of gpp = 0
 mpc.interconnectorBus = [65;302];
 
 % run simulations
+% 'all' selects days 1 through 365 (8,760 hours) for each model year.
 seasonSet = {'all'}; yearSet = {'2030','2040','2050'};
 hymaxSet = {0,0.2,1}; exportSet = {0,0.5,1};
 for iYear = 1:3
